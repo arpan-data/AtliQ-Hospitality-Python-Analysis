@@ -1,462 +1,166 @@
-# 🏨 AtliQ Hospitality — Business Performance Analysis Using Python
+<div align="center">
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+<sub>ANALYTICS PORTFOLIO / PYTHON / HOSPITALITY INTELLIGENCE</sub>
 
-**Exploratory Data Analysis | Business Analytics | Data Visualization | Hospitality Analytics**
+# AtliQ Hospitality | Demand & Revenue Analysis
 
----
+**A booking-level exploration of room utilization, market performance and revenue realization.**
 
-## 📌 Project Overview
+Python · pandas · Matplotlib · Jupyter
 
-This project analyses the business performance of AtliQ Hospitality across four major Indian cities — Mumbai, Delhi, Hyderabad and Bangalore — using Python.
+[**Explore the notebook**](AtliQ_Hospitality_Analysis.ipynb.ipynb) · [**Business findings**](#02--business-findings) · [**Analysis review**](docs/analysis-review.md) · [**Portfolio**](https://arpan-data.github.io/)
 
-The analysis focuses on hotel booking data from May to July 2022 to evaluate occupancy performance, revenue trends, booking platform contribution and cancellation patterns.
+![Executive hospitality case study summary based on saved notebook results](assets/01-hospitality-executive.svg)
 
-The primary objective is to transform raw hospitality data into meaningful business insights and provide actionable recommendations to support data-driven decision-making.
+<sub>MAY–JULY 2022 / 134,590 BOOKING RECORDS / 25 PROPERTIES / 4 CITIES</sub>
 
-This project builds on a guided Codebasics Data Analytics Bootcamp exercise, with additional data validation, analytical questions, visualizations and business recommendations.
+</div>
 
 ---
 
-## 🎯 Business Objectives
+## 01 / Executive brief
 
-- Evaluate occupancy performance across room classes and cities.
-- Compare weekday and weekend occupancy.
-- Identify major revenue-generating markets.
-- Analyse monthly revenue trends.
-- Evaluate revenue contribution across booking platforms.
-- Investigate booking cancellation patterns.
-- Estimate potential unrealized booking revenue.
-- Provide actionable business recommendations.
+**Business question:** Where can AtliQ Hospitality improve demand and revenue realization without relying on unverified assumptions about pricing or profitability?
 
----
+This Codebasics-guided case study integrates booking transactions, property details, room categories and calendar data. The analysis extends the guided exercise with data validation, capacity-weighted occupancy, channel cancellation analysis and business recommendations.
 
-## 📊 Key Performance Indicators
+| Realized revenue | Weekday occupancy | Weekend occupancy | Cancellation rate |
+| :---: | :---: | :---: | :---: |
+| **₹170.88 Cr** | **51.34%** | **73.58%** | **24.83%** |
 
-| Business Metric | Result |
-|---|---:|
-| Total Realized Revenue | Approximately ₹170.9 Cr |
-| Highest Revenue City | Mumbai — ₹66.86 Cr |
-| Highest Occupancy City | Delhi — 60.52% |
-| Weekend Occupancy | 73.58% |
-| Weekday Occupancy | 51.34% |
-| Highest Occupancy Room Class | Presidential — 59.22% |
-| Highest Revenue Month | May 2022 |
-| Potential Unrealized Booking Revenue | ₹30.08 Cr* |
+*Cr = crore (10 million INR). Occupancy is a successful-bookings-to-valid-capacity proxy, not confirmed occupied room nights. Figures are from saved notebook outputs and arithmetic derived from them.*
 
-*The potential unrealized revenue estimate is subject to data quality limitations and does not represent a confirmed financial loss.*
+## 02 / Business findings
 
----
+| Signal | Evidence | Proposed decision |
+| :--- | :--- | :--- |
+| **Weekday demand gap** | Weekend occupancy exceeds weekday occupancy by 22.24 percentage points (difference of displayed rates). | Test weekday corporate packages and extended-stay offers. |
+| **Revenue concentration** | Mumbai generated ₹66.86 Cr; Mumbai and Bangalore together account for 63.73% of realized revenue. | Compare local demand, capacity and room pricing before reallocating resources. |
+| **City utilization** | Delhi leads at 60.52%; Bangalore is lowest at 55.76%. | Investigate Bangalore's demand and pricing by property and room class. |
+| **Room-class mix** | Presidential 59.22%, Standard 57.84%, Elite 57.61%, Premium 57.58%. | Evaluate room rates and revenue alongside occupancy. |
+| **Channel mix** | Others contributes 40.93%; MakeYourTrip is the largest named platform at 19.95%. | Break down Others and compare commissions before changing channel strategy. |
+| **Cancellations** | 33,420 cancellations; channel rates span 24.30–24.99%. | Test confirmation reminders and investigate common cancellation drivers. |
+| **Revenue realization** | ₹30.08 Cr recorded generated-minus-realized difference on cancelled/no-show bookings. | Verify extreme generated-revenue values; do not treat this as confirmed loss. |
 
-## 🛠️ Tools & Technologies
+![Monthly revenue and booking channel evidence](assets/02-revenue-channel-evidence.svg)
 
-| Tool | Purpose |
-|---|---|
-| Python | Data analysis and business calculations |
-| Pandas | Data cleaning, manipulation and aggregation |
-| Matplotlib | Data visualization |
-| Jupyter Notebook | Exploratory analysis and documentation |
-| GitHub | Version control and portfolio presentation |
+May revenue was ₹58.19 Cr, June ₹55.39 Cr (−4.81%), and July ₹57.29 Cr (+3.43%). Three months are insufficient to establish annual seasonality.
 
----
+### Decision design
 
-## 📂 Dataset Overview
+For a weekday demand pilot, compare similar properties and dates, and track weekday occupancy, realized revenue and room rates together. Higher occupancy alone is not evidence of higher profitability. Recommendations are proposed actions, not measured business outcomes.
 
-The project uses six CSV files containing hotel booking transactions, property information, room categories and calendar details.
+## 03 / Analytical workflow
 
-| Dataset | Description |
-|---|---|
-| `fact_bookings.csv` | Booking transactions, revenue, booking status and platforms |
-| `fact_aggregated_bookings.csv` | Successful bookings and available room capacity |
-| `dim_hotels.csv` | Hotel properties, categories and cities |
-| `dim_rooms.csv` | Room category and room class mapping |
-| `dim_date.csv` | Calendar and day-type information |
-| `new_data_august.csv` | Additional sample booking records |
+| Stage | Implementation |
+| :--- | :--- |
+| **01 · Load** | Read five core CSVs using pandas; inspect shape, data types and descriptive statistics. |
+| **02 · Validate** | Check booking IDs, missing guest counts, extreme revenue and inconsistent capacity. |
+| **03 · Transform** | Preserve booking revenue, mark invalid guest counts missing, exclude invalid capacity from occupancy only, normalize date and day-type fields. |
+| **04 · Integrate** | Merge hotel, room and date dimensions with many-to-one validation; check transaction join coverage and row count. |
+| **05 · Analyze** | Use groupby, sums, ratios and percentage changes for occupancy, revenue, channel mix and cancellations. |
+| **06 · Communicate** | Matplotlib charts, business findings and testable recommendations. |
 
-The primary analysis covers May to July 2022. The August dataset contains seven sample records and is explored separately.
+### Data model
 
----
+| Source | Grain / role |
+| :--- | :--- |
+| [fact_bookings.csv](datasets/fact_bookings.csv) | Booking ID; revenue, status, channel and property |
+| [fact_aggregated_bookings.csv](datasets/fact_aggregated_bookings.csv) | Property × check-in date × room category; successful bookings and capacity |
+| [dim_hotels.csv](datasets/dim_hotels.csv) | Property ID; hotel, category and city |
+| [dim_rooms.csv](datasets/dim_rooms.csv) | Room ID; room class |
+| [dim_date.csv](datasets/dim_date.csv) | Date; month, week and day type |
+| [new_data_august.csv](datasets/new_data_august.csv) | Seven sample records, excluded from the main analysis |
 
-## 🔄 Project Workflow
+The transaction and capacity branches are analyzed separately at their respective grains. The project does not join individual bookings directly to aggregated capacity.
 
-```text
-Data Collection
-      ↓
-Data Exploration
-      ↓
-Data Cleaning & Validation
-      ↓
-Data Transformation
-      ↓
-Dataset Integration
-      ↓
-Exploratory Data Analysis
-      ↓
-Data Visualization
-      ↓
-Business Insights
-      ↓
-Strategic Recommendations
+### Python in practice
+
+The following excerpt from the original notebook calculates weighted occupancy, rather than averaging individual percentages:
+
+```python
+day_occupancy = df.groupby("day_type")[
+    ["successful_bookings", "capacity"]
+].sum()
+
+day_occupancy["occ_pct"] = (
+    day_occupancy["successful_bookings"] /
+    day_occupancy["capacity"] * 100
+).round(2)
 ```
 
-### Data Cleaning & Preparation
+| Day type | Successful bookings | Valid capacity | Occupancy |
+| :--- | ---: | ---: | ---: |
+| Weekday | 84,354 | 164,296 | 51.34% |
+| Weekend | 50,087 | 68,067 | 73.58% |
 
-- Investigated missing values and duplicate records.
-- Identified invalid guest counts.
-- Examined extreme revenue values.
-- Investigated missing and inconsistent room capacity.
-- Validated dataset merge relationships.
-- Converted date columns into appropriate formats.
-- Calculated capacity-weighted occupancy.
-- Prepared aggregated datasets for business analysis.
+## 04 / Original analytical evidence
 
----
+The original notebook contains code, saved results, charts and interpretation. The editorial graphics above summarize those results; the charts below are the original project images.
 
-## 📐 Key Metric Definitions
+[**Open the complete Jupyter notebook**](AtliQ_Hospitality_Analysis.ipynb.ipynb)
 
-### Occupancy Rate (%)
+<details>
+<summary><b>Occupancy analysis — city and day type</b></summary>
 
-Total Successful Bookings / Total Valid Available Capacity × 100
+![Original city occupancy chart](images/occupancy_by_city.png.jpeg)
 
-### Revenue Contribution (%)
+![Original weekday versus weekend chart](images/weekday_vs_weekend.png.png)
 
-Booking Platform Realized Revenue / Total Realized Revenue × 100
+</details>
 
-### Cancellation Rate (%)
+<details>
+<summary><b>Revenue analysis — city, month and booking platform</b></summary>
 
-Cancelled Bookings / Total Bookings × 100
+![Original city revenue chart](images/revenue_by_city.png.jpeg)
 
-### Potential Unrealized Booking Revenue
+![Original monthly revenue chart](images/monthly_revenue_trend.png.jpeg)
 
-Generated Revenue − Realized Revenue for cancelled and no-show bookings.
+![Original platform revenue chart](images/revenue_by_platform.png.jpeg)
 
----
+</details>
 
-## 📈 Analysis & Key Business Insights
+## 05 / Data quality & validation
 
-### 1. Occupancy Performance by City
+| Check | Saved evidence |
+| :--- | :--- |
+| Booking IDs | 134,590 records; zero duplicate booking IDs |
+| Guest counts | 9 nonpositive values marked missing; 3 originally missing |
+| Ratings | 77,907 missing ratings retained as missing |
+| Capacity | 2 missing capacities and 6 above-capacity booking rows identified |
+| Revenue reconciliation | City, month and platform outputs sum to ₹170.8771 Cr |
+| Generated revenue | 5 extreme values flagged by a mean + 3 standard deviations check |
+| August data | 7 sample records kept outside the primary period |
 
-![Occupancy by City](images/occupancy_by_city.png.jpeg)
+Read the [analysis review](docs/analysis-review.md) for reconciliation, metric definitions, interpretation limits and remaining checks. The saved notebook outputs were inspected; a fresh end-to-end execution has not been performed as part of this presentation update.
 
-**Key Findings**
-
-- Delhi recorded the highest occupancy at **60.52%**.
-- Bangalore recorded the lowest occupancy at **55.76%**.
-- Occupancy performance varies across different markets.
-
-**Business Recommendation**
-
-Investigate city-specific demand, pricing, available capacity and competition to identify opportunities for improving occupancy performance.
-
----
-
-### 2. Weekday vs Weekend Occupancy
-
-![Weekday vs Weekend Occupancy](images/weekday_vs_weekend.png.png)
-
-**Key Findings**
-
-- Weekend occupancy reached **73.58%**.
-- Weekday occupancy stood at **51.34%**.
-- Weekend occupancy exceeded weekday occupancy by **22.24 percentage points**.
-- Lower weekday occupancy indicates an opportunity to improve room utilization.
-
-**Business Recommendation**
-
-Test corporate booking packages, weekday discounts and extended-stay offers to improve weekday demand.
-
-Monitor both occupancy and realized revenue to evaluate the effectiveness of these initiatives.
-
----
-
-### 3. Realized Revenue by City
-
-![Revenue by City](images/revenue_by_city.png.jpeg)
-
-| City | Realized Revenue |
-|---|---:|
-| Mumbai | ₹66.86 Cr |
-| Bangalore | ₹42.04 Cr |
-| Hyderabad | ₹32.52 Cr |
-| Delhi | ₹29.45 Cr |
-
-**Key Findings**
-
-- Mumbai is the largest revenue-generating market.
-- Mumbai contributes approximately **39.1%** of total realized revenue.
-- Mumbai and Bangalore together contribute approximately **64%** of total realized revenue.
-- Revenue is concentrated in the two leading markets.
-
-**Business Recommendation**
-
-Investigate pricing, room capacity and customer demand across markets before making resource allocation decisions.
-
----
-
-### 4. Monthly Realized Revenue Trend
-
-![Monthly Revenue Trend](images/monthly_revenue_trend.png.jpeg)
-
-**Key Findings**
-
-- May 2022 recorded the highest realized revenue.
-- Revenue declined in June before partially recovering in July.
-- The analysis highlights short-term fluctuations in monthly business performance.
-
-**Business Recommendation**
-
-Investigate changes in booking volumes, pricing and customer demand to understand monthly revenue fluctuations.
-
-Additional historical data would be required to identify reliable seasonal patterns.
-
----
-
-### 5. Revenue Contribution by Booking Platform
-
-![Revenue by Booking Platform](images/revenue_by_platform.png.jpeg)
-
-| Booking Platform | Revenue Contribution |
-|---|---:|
-| Others | 40.93% |
-| MakeYourTrip | 19.95% |
-| Logtrip | 10.98% |
-| Direct Online | 9.89% |
-| Tripster | 7.20% |
-| Journey | 6.00% |
-| Direct Offline | 5.06% |
-
-**Key Findings**
-
-- The Others category contributes the largest revenue share at **40.93%**.
-- MakeYourTrip is the largest individually identified booking platform.
-- Direct Offline contributes the smallest revenue share at **5.06%**.
-
-**Business Recommendation**
-
-Evaluate booking platform commissions, cancellation behaviour and net revenue before making changes to the distribution strategy.
-
----
-
-### 6. Occupancy Performance by Room Class
-
-| Room Class | Occupancy Rate |
-|---|---:|
-| Presidential | 59.22% |
-| Standard | 57.84% |
-| Elite | 57.61% |
-| Premium | 57.58% |
-
-**Key Findings**
-
-- Presidential rooms recorded the highest occupancy.
-- Premium rooms recorded the lowest occupancy.
-- Occupancy differences across room classes are relatively small.
-
-**Business Recommendation**
-
-Evaluate room pricing, revenue contribution and customer preferences alongside occupancy before making room inventory decisions.
-
----
-
-### 7. Booking Cancellation Analysis
-
-**Key Findings**
-
-- Cancellation rates range from approximately **24.30% to 24.99%** across booking platforms.
-- Approximately one in four bookings is cancelled.
-- Cancellation rates are relatively consistent across platforms.
-- The narrow variation suggests that cancellation behaviour may not be limited to a particular booking platform.
-
-**Business Recommendation**
-
-Investigate common cancellation drivers, including booking lead time, cancellation policies and customer behaviour.
-
-Test booking confirmation reminders and evaluate their impact on cancellation rates.
-
----
-
-### 8. Potential Unrealized Booking Revenue
-
-The recorded difference between generated and realized revenue for cancelled and no-show bookings is approximately **₹30.08 crore**.
-
-This highlights an opportunity to investigate booking behaviour and revenue realization.
-
-However, extreme revenue records require further verification before this estimate can support financial decisions.
-
-The estimate should not be interpreted as confirmed financial loss, since cancelled rooms may be resold and cancellation charges may be retained.
-
----
-
-## 💡 Strategic Business Recommendations
-
-| Business Area | Recommended Action | Success Metric |
-|---|---|---|
-| Weekday Demand | Test corporate packages and targeted promotions | Weekday occupancy and revenue |
-| City Performance | Investigate local demand, pricing and capacity | City occupancy and revenue |
-| Booking Channels | Compare platform commissions and cancellations | Net channel revenue |
-| Room Performance | Evaluate room pricing and customer preferences | Room-class revenue and occupancy |
-| Cancellations | Test booking confirmation reminders | Cancellation rate |
-| Revenue Realization | Investigate and validate extreme revenue records | Validated revenue realization |
-
-These recommendations represent proposed business actions rather than measured business outcomes.
-
----
-
-## ⚠️ Analysis Limitations
-
-- The primary analysis covers only three months of data.
-- Successful bookings are used as a proxy for occupancy rather than confirmed occupied room nights.
-- Missing customer ratings are not treated as zero ratings.
-- Invalid guest counts and extreme revenue values require careful interpretation.
-- Potential unrealized booking revenue does not necessarily represent actual financial loss.
-- Booking platform commission information is unavailable.
-- The August dataset contains only seven sample records and is excluded from the primary analysis.
-- Additional historical data is required to establish annual seasonality.
-
----
-
-## 📁 Repository Structure
-
-```text
-AtliQ-Hospitality-Python-Analysis/
-│
-├── datasets/
-│   ├── dim_date.csv
-│   ├── dim_hotels.csv
-│   ├── dim_rooms.csv
-│   ├── fact_bookings.csv
-│   ├── fact_aggregated_bookings.csv
-│   └── new_data_august.csv
-│
-├── images/
-│   ├── occupancy_by_city.png.jpeg
-│   ├── weekday_vs_weekend.png.png
-│   ├── revenue_by_city.png.jpeg
-│   ├── monthly_revenue_trend.png.jpeg
-│   └── revenue_by_platform.png.jpeg
-│
-├── AtliQ_Hospitality_Analysis.ipynb.ipynb
-├── requirements.txt
-└── README.md
-```
-
----
-
-## 🚀 How to Run the Project
-
-### Step 1: Clone the repository
+## 06 / Reproduce the analysis
 
 ```bash
 git clone https://github.com/arpan-data/AtliQ-Hospitality-Python-Analysis.git
-```
-
-### Step 2: Navigate to the project directory
-
-```bash
 cd AtliQ-Hospitality-Python-Analysis
-```
-
-### Step 3: Install the required dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 4: Launch Jupyter Notebook
-
-```bash
+python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-If Jupyter Notebook is not installed:
+Open [AtliQ_Hospitality_Analysis.ipynb.ipynb](AtliQ_Hospitality_Analysis.ipynb.ipynb) from the repository root, restart the kernel and run all cells. Keep the datasets directory in place. See [requirements](requirements.txt) for dependencies; pandas 2.0+ is required for mixed date parsing.
 
-```bash
-pip install notebook
-```
+| Repository component | Purpose |
+| :--- | :--- |
+| [Notebook](AtliQ_Hospitality_Analysis.ipynb.ipynb) | Original exploratory analysis and saved outputs |
+| [datasets/](datasets/) | Source CSV files |
+| [images/](images/) | Original charts (and preserved duplicate notebook) |
+| [assets/](assets/) | Portfolio summary graphics |
+| [docs/](docs/) | Analysis review and reproducibility notes |
 
-### Step 5: Run the analysis
+## 07 / About the project
 
-- Open the main hospitality analysis notebook from the repository root.
-- Restart the kernel.
-- Run all cells sequentially.
-- Explore the visualizations and business insights.
+**Arpan Das** · Data Analytics & Business Intelligence
 
-Ensure that the datasets folder remains inside the main project directory.
+Codebasics Data Analytics Bootcamp guided exercise, extended with additional analytical questions, validation, visualizations and recommendations. Educational portfolio project; not a commercial client engagement. Dataset ownership remains with the respective owner.
 
----
-
-## 🧠 Skills Demonstrated
-
-### Technical Skills
-
-- Python for Data Analytics
-- Pandas DataFrame Operations
-- Exploratory Data Analysis (EDA)
-- Data Cleaning and Validation
-- Data Transformation
-- Missing Value Handling
-- Outlier Investigation
-- Dataset Merging
-- GroupBy and Aggregation
-- Date and Time Analysis
-- Data Visualization
-
-### Business & Analytical Skills
-
-- Business KPI Calculation
-- Revenue Analysis
-- Occupancy Analysis
-- Booking Channel Analysis
-- Business Problem-Solving
-- Data Interpretation
-- Data Storytelling
-- Strategic Recommendations
+[Portfolio ↗](https://arpan-data.github.io/) · [LinkedIn ↗](https://www.linkedin.com/in/arpan-das-785799379/) · [GitHub ↗](https://github.com/arpan-data)
 
 ---
 
-## 📝 Conclusion
-
-This project demonstrates how Python can be used to transform raw hospitality data into meaningful business insights.
-
-The analysis identifies opportunities to improve weekday occupancy, evaluate booking channel performance, understand revenue fluctuations and investigate booking cancellations.
-
-One of the most significant findings is the gap between weekday and weekend occupancy, highlighting an opportunity to improve weekday demand through targeted business strategies.
-
-Through data cleaning, validation, exploratory analysis and visualization, this project connects technical analytical skills with practical business decision-making.
-
----
-
-## 🙏 Acknowledgements
-
-The dataset and original guided exercise were provided through the **Codebasics Data Analytics Bootcamp**.
-
-This project extends the original exercise with additional analytical questions, data validation, visualizations, business insights and recommendations for educational and portfolio purposes.
-
-Dataset ownership remains with its respective owner.
-
----
-
-## 👨‍💻 Author
-
-### Arpan Das
-
-**Data Analyst | B.Tech in Mechanical Engineering**
-
-Passionate about transforming complex data into meaningful business insights and supporting data-driven decision-making.
-
-Interested in solving real-world business problems through data analysis, visualization and analytical thinking.
-
-**Technical Skills:** Python | SQL | Power BI | Excel | Data Visualization | Business Analytics
-
-### 🤝 Connect with Me
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect_with_me-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/arpan-das-785799379)
-
-[![GitHub](https://img.shields.io/badge/GitHub-Explore_my_projects-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/arpan-data)
-
----
-
-⭐ If you find this project useful, feel free to star the repository.
+<div align="center"><sub>ARPAN DAS / PYTHON ANALYTICS PORTFOLIO</sub></div>
