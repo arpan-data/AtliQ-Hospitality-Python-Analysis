@@ -50,6 +50,10 @@ May revenue was ₹58.19 Cr, June ₹55.39 Cr (−4.81%), and July ₹57.29 Cr (
 
 For a weekday demand pilot, compare similar properties and dates, and track weekday occupancy, realized revenue and room rates together. Higher occupancy alone is not evidence of higher profitability. Recommendations are proposed actions, not measured business outcomes.
 
+### Revenue sensitivity extension
+
+Using matched valid weekday capacity and booking records, a 10 percentage-point improvement in the booking occupancy proxy implies approximately **₹20.83 crore** in additional realized revenue over a comparable May–July period, assuming unchanged booking economics. This is an illustrative scenario, not a forecast or achieved result. [Source calculations and assumptions](docs/decision-lab.md) · [Reproduction script](analysis/decision_lab.py).
+
 ## 03 / Analytical workflow
 
 | Stage | Implementation |
